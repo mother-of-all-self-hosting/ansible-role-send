@@ -36,6 +36,13 @@
     - send_gid
     - send_redis_hostname
 
+- name: Fail if Send architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ send_architecture }}`) which is not currently supported.
+      This Send role also does not support self-building yet, so it's not possible to make use of it.
+  when: "send_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if Send storage backend option is invalid
   ansible.builtin.fail:
     msg: >-
