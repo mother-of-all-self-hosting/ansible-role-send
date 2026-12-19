@@ -55,6 +55,10 @@ Tests the same installation, but with the container image built locally from Sen
 
 Because self-building only changes what is tested when `send_version` changes, CI runs this scenario on branches carrying a version bump and on manual dispatch, rather than on every push.
 
+### `default-stale-container`
+
+Tests that Send is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## What the scenarios assert
 
 Serving a page is not evidence that Send works: it answers `200` on `/`, `/config`, `/__version__` and `/__lbheartbeat__` even with its metadata store completely unreachable. The scenarios therefore assert that:
