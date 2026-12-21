@@ -16,6 +16,8 @@
     - { "old": "send_environment_variable_S3_endpoint", "new": "send_environment_variable_s3_endpoint" }
     - { "old": "send_environment_variable_S3_use_path_style_endpoint", "new": "send_environment_variable_s3_use_path_style_endpoint" }
     - { "old": "send_http_header_content_permission_policy", "new": "send_http_header_permissions_policy" }
+    - { "old": "send_http_header_xss_protection", "new": "<removed> (deprecated; use send_http_header_content_security_policy instead)" }
+    - { "old": "send_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report renamed variables for Redis
   ansible.builtin.fail:
